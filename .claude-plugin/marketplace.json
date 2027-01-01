@@ -1,0 +1,11 @@
+{
+  "name": "security-architect",
+  "owner": { "name": "Akshay N Shaju", "url": "https://github.com/Akshay-N-Shaju" },
+  "plugins": [
+    {
+      "name": "security-architect",
+      "source": "./",
+      "description": "Full-stack application security audits: SAST, SCA, secrets, IaC/CI, authorized DAST, and mobile."
+    }
+  ]
+}

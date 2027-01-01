@@ -1,0 +1,9 @@
+{
+  "name": "security-architect",
+  "version": "0.1.0",
+  "description": "Full-stack application security audits: SAST, SCA, secrets, IaC/CI, authorized DAST, and mobile (MASVS), with verified findings, CVSS 4.0, fixes, and SARIF output.",
+  "author": { "name": "Akshay N Shaju", "url": "https://github.com/Akshay-N-Shaju" },
+  "repository": "https://github.com/Akshay-N-Shaju/claude-security-architect",
+  "license": "MIT",
+  "keywords": ["security", "pentest", "sast", "dast", "appsec", "owasp", "mobile-security", "sarif"]
+}

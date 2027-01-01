@@ -1,5 +1,7 @@
 # security-architect
 
+[![CI](https://github.com/Akshay-N-Shaju/claude-security-architect/actions/workflows/ci.yml/badge.svg)](https://github.com/Akshay-N-Shaju/claude-security-architect/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 An agent skill that runs a full application security audit the way a senior pentester works, on **backend, frontend, API, and mobile** code.
 
 It combines threat modeling, SAST (source-to-sink review), dependency scanning, secret detection, IaC/container/CI review, and **authorized** DAST. The result is a verified report: every finding has a proof of concept, a CVSS 4.0 score, CWE/OWASP mapping, and a fix written as a code diff. It also exports SARIF for GitHub code scanning.
@@ -87,7 +89,12 @@ skills/security-architect/
 
 ## Contributing
 
-Issues and PRs are welcome, especially new stack sections, bypass techniques, and false-positive traps. Keep the playbooks concise and actionable: what to look for, how to confirm it, and how to fix it.
+Contributions are welcome, especially new stack sections, detection gaps, false-positive traps, and eval cases. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the branching strategy and PR workflow, and look for [`good first issue`](https://github.com/Akshay-N-Shaju/claude-security-architect/labels/good%20first%20issue) to get started.
+
+- Bugs and ideas: [open an issue](https://github.com/Akshay-N-Shaju/claude-security-architect/issues/new/choose)
+- Questions: [Discussions](https://github.com/Akshay-N-Shaju/claude-security-architect/discussions)
+- Vulnerabilities in this project: [SECURITY.md](SECURITY.md)
+- Community standards: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ## License
 

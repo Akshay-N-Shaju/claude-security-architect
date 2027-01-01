@@ -1,0 +1,39 @@
+name: Eval case / test fixture
+description: Submit a realistic audit scenario with known vulnerabilities to test the skill against
+title: "eval: "
+labels: ["type: eval", "status: needs-triage"]
+body:
+  - type: textarea
+    id: prompt
+    attributes:
+      label: User prompt
+      description: What a real user would ask.
+      placeholder: "Run a full security audit of this Express API; it's my local dev copy."
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: Target
+      description: A public intentionally-vulnerable app (with commit/tag) or a small synthetic code sample. No proprietary code or real secrets.
+      placeholder: "OWASP NodeGoat @ v1.3, or paste a minimal file below"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected findings
+      description: Vulnerabilities the skill must report (file, CWE, severity), and any it must NOT report (false-positive traps).
+      placeholder: |
+        MUST: NoSQL injection in app/data/user-dao.js login (CWE-943, High)
+        MUST: IDOR on /allocations/:userId (CWE-639, High)
+        MUST NOT: flag the seeded test password in test/fixtures
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmation
+      options:
+        - label: The target is public and intentionally vulnerable, or synthetic, and contains no real secrets or personal data.
+          required: true

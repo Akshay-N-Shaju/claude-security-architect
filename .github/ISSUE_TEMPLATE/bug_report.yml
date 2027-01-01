@@ -1,0 +1,41 @@
+name: Bug report
+description: A script fails, or the skill behaves incorrectly
+title: "bug: "
+labels: ["type: bug", "status: needs-triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include error output if a script failed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The prompt you used, the stack of the target, and commands run.
+      placeholder: |
+        1. Prompt: "Run a full security audit of this repo"
+        2. Target: Django 5 + React
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 15, Claude Code, skill v0.1.0, Python 3.12"
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmation
+      options:
+        - label: This is not a vulnerability in this project (those go to SECURITY.md), and I removed any secrets or private data.
+          required: true

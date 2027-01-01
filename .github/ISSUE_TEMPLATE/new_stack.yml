@@ -1,0 +1,53 @@
+name: New stack / playbook proposal
+description: Propose coverage for a language, framework, platform, or vulnerability class
+title: "stack: "
+labels: ["type: enhancement", "status: needs-triage"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Stack or topic
+      placeholder: "Elixir / Phoenix + Ecto"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Backend / API, Frontend, Mobile, Cloud / IaC / CI, DAST, LLM / agents, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources (where attacker input enters)
+      placeholder: "conn.params, conn.body_params, socket payloads in Phoenix Channels"
+  - type: textarea
+    id: sinks
+    attributes:
+      label: Dangerous sinks and framework opt-outs
+      placeholder: |
+        - Ecto.Adapters.SQL.query/3 with string interpolation
+        - raw/1 in HEEx templates
+        - :erlang.binary_to_term on user data
+    validations:
+      required: true
+  - type: textarea
+    id: defaults
+    attributes:
+      label: What the framework protects by default
+  - type: textarea
+    id: tools
+    attributes:
+      label: Scanners for this stack
+      placeholder: "sobelow, mix_audit"
+  - type: textarea
+    id: refs
+    attributes:
+      label: References
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to write this section (see CONTRIBUTING.md)

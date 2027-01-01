@@ -80,8 +80,11 @@ We use a simple **trunk-based** model:
    git push -u origin feat/my-change
    gh pr create --base main --fill   # or use the GitHub UI
    ```
-   Fill in the PR template. Link related issues with `Closes #123`.
-7. **Review**: a maintainer will review, usually within a week. Address the feedback by pushing new commits to the same branch. PRs are merged by **squash merge** once approved and CI is green.
+   Fill in the PR template. Link related issues with `Closes #123`. For specific change types, a dedicated template is available by adding `?template=<name>.md` to the compare URL (or `--template` with `gh pr create`):
+   - `playbook.md`: new checks, stack sections, false-positive traps
+   - `bugfix.md`: guidance or script fixes
+   - `eval.md`: eval cases and fixtures
+7. **Review**: `main` is protected, so every PR needs an approving review from a moderator (see `.github/CODEOWNERS`) and passing CI before it can merge. A maintainer will usually review within a week. Address the feedback by pushing new commits to the same branch. PRs are merged by **squash merge** once approved and CI is green.
 
 ## Writing style for playbooks
 

@@ -1,0 +1,49 @@
+name: Detection gap / false positive
+description: The skill missed a real issue, or reported one that isn't exploitable
+title: "detection: "
+labels: ["type: detection", "status: needs-triage"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Missed vulnerability (false negative)
+        - Not exploitable (false positive)
+        - Wrong severity / CWE / fix
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Backend / API, Frontend, Mobile, Cloud / IaC / CI, DAST, Other]
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Language / framework
+      placeholder: "Express 4 + Mongoose"
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Minimal code sample
+      description: A small, synthetic snippet that shows the pattern. Please don't paste proprietary code.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it (not) exploitable?
+      description: Source, sink, and any sanitizer or protection involved. Safe PoC if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: References
+      description: OWASP, CWE, advisories, blog posts.

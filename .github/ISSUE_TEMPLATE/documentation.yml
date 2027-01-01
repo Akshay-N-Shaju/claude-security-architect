@@ -1,0 +1,25 @@
+name: Documentation
+description: Something in the README, guides, or playbooks is unclear, wrong, or missing
+title: "docs: "
+labels: ["type: docs", "status: needs-triage"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which file or section?
+      placeholder: "README.md → Install, or references/mobile.md → WebView"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Problem
+      options: [Incorrect or outdated, Unclear, Missing, Broken link or typo]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and suggested wording
+    validations:
+      required: true

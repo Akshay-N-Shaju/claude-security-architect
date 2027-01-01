@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Compile Python scripts
+        run: python -m py_compile skills/security-architect/scripts/*.py
+      - name: Lint shell scripts
+        run: |
+          bash -n skills/security-architect/scripts/run_scanners.sh
+          shellcheck -S warning skills/security-architect/scripts/*.sh
+      - name: Validate JSON manifests
+        run: |
+          for f in .claude-plugin/*.json; do python -m json.tool "$f" > /dev/null && echo "ok $f"; done
+      - name: Check SKILL.md frontmatter
+        run: |
+          python - <<'PY'
+          import re, sys
+          text = open("skills/security-architect/SKILL.md", encoding="utf-8").read()
+          m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+          if not m: sys.exit("SKILL.md is missing YAML frontmatter")
+          fm = m.group(1)
+          for key in ("name:", "description:"):
+              if key not in fm: sys.exit(f"frontmatter is missing {key}")
+          lines = text.count("\n")
+          print(f"SKILL.md ok ({lines} lines)")
+          if lines > 500: sys.exit("SKILL.md is over 500 lines; move detail into references/")
+          PY
+      - name: Smoke test scripts
+        run: |
+          python skills/security-architect/scripts/detect_stack.py . > /dev/null
+          sed -n '/^```json/,/^```/p' skills/security-architect/references/scoring-reporting.md | sed '1d;$d' > /tmp/f.json
+          python skills/security-architect/scripts/findings_to_report.py /tmp/f.json --check --sarif /tmp/f.sarif
+      - name: Check referenced files exist
+        run: |
+          cd skills/security-architect
+          missing=0
+          for p in $(grep -oE '(references|templates|scripts)/[A-Za-z0-9_.-]+\.(md|py|sh)' SKILL.md | sort -u); do
+            [ -f "$p" ] || { echo "missing: $p"; missing=1; }
+          done
+          exit $missing
